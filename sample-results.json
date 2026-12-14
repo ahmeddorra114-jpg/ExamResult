@@ -1,0 +1,14 @@
+[
+  {
+    "seat": "100001",
+    "national_id": "90000000000001",
+    "name": "Student 1",
+    "score": 1
+  },
+  {
+    "seat": "100002",
+    "national_id": "90000000000002",
+    "name": "Student 2",
+    "score": 2
+  }
+]

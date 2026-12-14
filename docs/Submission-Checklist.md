@@ -1,0 +1,14 @@
+# Submission checklist
+- [x] Client and group members documented
+- [ ] Actual TA interview and confirmation
+- [x] Five proposed measurable scenarios and utility tree
+- [x] Two ADD rounds and decisions
+- [x] Original application and supplied benchmark logs retained
+- [ ] Same-laptop before/after screenshots and repeat tests
+- [ ] Security baseline comparison if required by TA
+- [ ] GitHub repository and genuine individual commits
+- [ ] Official TA change implemented and changed files listed
+- [ ] Actual peer review (3 risks, 2 trade-offs)
+- [x] Four original architecture diagrams
+- [x] Technical debt candidate and refactoring proposal in Architecture.md
+- [ ] Git history command output and verified debt finding

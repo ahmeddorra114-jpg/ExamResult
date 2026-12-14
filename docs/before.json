@@ -1,0 +1,6 @@
+{
+  "requests": 200,
+  "average_ms": 2290,
+  "p95_ms": 4249,
+  "failed": 0
+}
