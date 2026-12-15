@@ -1,0 +1,1 @@
+Transcribed from final screenshot: before transaction OFF: original rows preserved 0/2, partial new rows 1; after transaction ON: original rows preserved 2/2, partial new rows 0. Valid import PASS in both. Final PASS.

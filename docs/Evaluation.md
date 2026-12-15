@@ -1,10 +1,25 @@
-# Build It and Prove It
-The app uses Node.js HTTP and SQLite. The test uses 600,000 sample student records and 200 concurrent requests. Before mode drops the seat index; after mode creates it. Both modes enforce identity matching.
+# Build It and Prove It — Final Windows evidence
+The tests below use the final `ExamResults_Reliability_Updated` revision. See [screenshots](evidence/final/screenshots) and the [Word report](ExamResults_Final_Reliability.docx).
 
-| Recorded metric | Original before | Original after | Later before | Later after |
-|---|---:|---:|---:|---:|
-| Average (ms) | 2290 | 145 | 3041 | 268 |
-| P95 (ms) | 4249 | 169 | 5744 | 299 |
-| Failed requests | 0 | 0 | 0 | 0 |
+## Performance (600,000 synthetic rows)
+| Metric | Before | After |
+|---|---:|---:|
+| Requests | 200 | 200 |
+| Mean ms | 4008 | 170 |
+| P95 ms | 7743 | 175 |
+| Failed | 0 | 0 |
+Mean reduction 95.76%; P95 reduction 97.74%. P95 target below 300 ms met in this run. Both modes keep security checks. No 600,000 simultaneous-user claim.
 
-Original logs: [before](before.json), [after](after.json), [security](security.txt). Later supplied logs: [before](evidence/run-2/before.json), [after](evidence/run-2/after.json), [security](evidence/run-2/security.txt). P95 improvement: 96.0% and 94.8%, respectively. Both security logs report valid lookup, 1,000 mismatches, zero exposures and rejection of injection-like input. The table uses the saved test logs. No new test was run for this version. These tests do not prove that the app is fully secure or compare security before and after. Repeat on the same laptop, capture screenshots and record environment details. S3–S5 remain unverified.
+## Reliability (isolated two-row experiment)
+| Metric | Before | After |
+|---|---:|---:|
+| Original rows preserved | 0/2 | 2/2 |
+| Partial new rows | 1 | 0 |
+| Valid import | PASS | PASS |
+A test-only trigger fails the second insert. The after mode rolls back; the before mode leaves partial data. This does not measure all possible failures or production availability.
+
+## Supporting security
+PASS: valid lookup, 1000 mismatches, 0 exposures, injection input rejected. Not comprehensive security or a security before/after comparison.
+
+## Historical logs
+[Original before](before.json), [original after](after.json), [original security](security.txt), [later run](evidence/run-2/) are retained as historical measurements, not the final Windows run. Do not mix these numbers into the final comparison.

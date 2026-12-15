@@ -1,51 +1,33 @@
 # Exam Results Management System — Architecture Document
-**AASTMT | Software Architecture | Term 7**
+AASTMT | Software Architecture | Term 7
 
-AHMED TAREK ELSAYED — 231001534  
-Mohamed Amer — 231003600
+See [final report](ExamResults_Final_Reliability.docx) for names, source excerpts and screenshots.
 
-## 1. Client and scope
-Client 4: Exam Results. The client expects 600,000 students to access results starting at 9 AM on publication day. We focused on four problems: the three-hour outage last year, result privacy, spreadsheet import errors and the small budget. We use test data and one local server. Our test uses 600,000 records, not 600,000 users at the same time.
+## Client and scope
+Client 4: Exam Results. We chose it because of publication-day traffic, privacy, spreadsheet import failures and limited budget. A local Node.js/SQLite system demonstrates measurable tactics on synthetic data. The benchmark uses 600,000 rows and 200 requests, not 600,000 concurrent users.
 
-## 2. Interview and quality attributes
-Our target numbers are listed in [Interview.md](Interview.md). We still need to confirm them with the TA.
+## Quality attributes and proposed priorities
+| Attribute | Priority | Scenario | Evidence |
+|---|---|---|---|
+| Performance | Very High | P95 below 300 ms for 200 concurrent lookups | 175 ms, pass |
+| Reliability | High | Preserve original rows and leave no partial new rows when an import write fails | 2/2 retained; 0 partial, pass |
+| Security | High | No disclosure in 1,000 mismatches | 0 exposures, pass |
+| Availability | High | Recovery within 60 seconds | Proposed, untested |
+| Modifiability | Medium | Adapt import format within 2 hours | Proposed, untested |
+| Cost | Medium | Minimize infrastructure | No cost benchmark |
 
-|ID|Source|Stimulus|Artifact|Environment|Response|Measure|
-|---|---|---|---|---|---|---|
-|S1|Students|200 simultaneous valid requests|Lookup API|600,000 rows; peak|Return correct results|P95 <300 ms|
-|S2|Unauthorized callers|1,000 requests with mismatched ID|Lookup API|Published data|Deny results|0 exposures (100% blocked in defined test)|
-|S3|Students|Service interruption|Server|Publication day|Restore service|Within 60 seconds (proposed, untested)|
-|S4|Administrator|Invalid spreadsheet rows|Importer|Before publication|Reject invalid batch and retain existing data|100% of defined invalid rows rejected (not formally tested)|
-|S5|Developer|New spreadsheet format|Import module|Maintenance|Adapt importer|Within 2 hours (proposed, untested)|
+[Utility tree](utility-tree.svg): selected drivers are Performance (H,H) and Reliability (H,M). Security (H,M) and Availability (H,M) are supporting attributes; Modifiability (M,L). Ratings denote importance and architectural difficulty. Data integrity is a supporting outcome of reliable import. Targets are not confirmed interview answers.
 
-[Utility tree diagram](utility-tree.svg): importance and architectural difficulty. S1 (H,H), S2 (H,H), S3 (H,M), S4 (H,M), S5 (M,L). S1 and S2 are the implementation drivers. These are our initial ratings.
+## Design decisions and tactics
+- Performance: unique SQLite seat index in `src/results.mjs`; before drops index, after creates it. Same prepared query in both. Mean 4008 to 170 ms; P95 7743 to 175 ms. Index maintenance and storage are potential costs.
+- Reliability: `src/import.mjs` wraps replacement in a transaction with rollback. `scripts/test-reliability.mjs` compares autocommit and transaction in isolated databases with a simulated second-insert failure. HTTP import always defaults to the safe transaction. Before loses both original rows and leaves one partial incoming row; after preserves both and leaves none. Both valid imports pass. Potential write contention/transaction overhead; no direct authentication improvement.
+- Security remains enabled: input validation, parameterized dual-ID lookup, minimal result, generic error, no-store, admin-token protection. Not a separate before/after comparison. No production TLS, rate limiting or encrypted storage is claimed.
 
-## 3. ADD
-Round 1 — Performance (S1). Goal: P95 below 300 ms for 200 concurrent requests. We chose one modular application with SQLite and a unique seat index. We did not choose a full table scan because it is slow. We also avoided microservices to keep the setup simple. Indexing adds storage and write overhead.
+## Evidence and views
+See [Evaluation](Evaluation.md), [final Word report](ExamResults_Final_Reliability.docx), [screenshots](evidence/final/screenshots), [modules](modules.svg), [runtime](runtime.svg), [deployment](deployment.svg) and [sequence](sequence.svg). One local process remains a single point of failure. No availability recovery or full-scale fault injection was tested.
 
-Round 2 — Security (S2). Goal: zero exposures in 1,000 mismatched-ID attempts. We chose server-side matching of both identifiers in a parameterized query, minimal result fields, generic 404, input validation and no-store responses. We rejected seat-only lookup because seat numbers can be guessed. We also avoided caching results in the browser for privacy. Both benchmark modes retain identity verification. No TLS, throttling or encrypted storage is provided.
+## Handle a change
+See [Change-Request](Change-Request.md). The recording is interpreted as explaining changes from baseline to selected tactics; a separate official feature change and actual peer review are not claimed.
 
-## 4. Evidence
-See [Evaluation.md](Evaluation.md) for both separate sets of supplied measurement logs. S1 and S2 meet their targets in the recorded runs; S3–S5 are not verified. Zero failed requests does not prove recovery after an outage.
-
-## 5. Change request and peer review
-See [Change Request](Change-Request.md) and [Peer Review](Peer-Review.md). These are examples for practice. We still need the actual TA change request and a review of another group.
-
-## 6. Views
-See four SVG diagrams in this folder: modules, runtime, deployment, sequence.
-
-## 7. Architectural decisions
-ADR-01: Index seat number. Context S1; alternatives full scan or in-memory caching. Decision: unique SQLite index. Evidence P95 169 ms in test. Cost: additional disk and write work.
-
-ADR-02: Match both identifiers in one prepared statement. Context S2; alternative separate queries or returning a full record then hiding fields in UI. Decision: enforce both predicates server-side and project minimal fields. Cost: no account recovery or stronger identity proof. Production needs further privacy and security controls.
-
-## 8. Technical debt
-From reading the code, we think server.mjs is a good candidate because it handles routes, request parsing, authorization and errors. Refactor into route handlers and middleware; add import tests, streaming validation, rate limits and secure administration. We found this by reading the code, not by checking Git history. After genuine commits, use PowerShell:
-
-```powershell
-git log --name-only --format="" | Where-Object { $_ } | Group-Object | Sort-Object Count -Descending | Select-Object -First 3 Count,Name
-```
-Record actual highest-change file, explain why and estimate fix. Git evidence pending.
-
-## 9. Defense practice
-Ahmed: why index, how P95 computed, why single process, what baseline changes. Mohamed: how prepared query protects privacy, why atomic import, how invalid inputs are rejected, how UI uses API. Both: explain limitations, run tests and discuss TA change. Source: Architecture Project – Requirements (pp. 1–2).
+## Technical debt
+`src/server.mjs` combines routing, parsing, authorization and error handling. Extracting separate handlers is a candidate refactor. No verified Git churn ranking is claimed. After genuine commits, inspect history with `git log --name-only --format=""`. See [Defense](Defense.md).

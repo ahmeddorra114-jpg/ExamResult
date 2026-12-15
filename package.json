@@ -1,1 +1,15 @@
-{"name":"exam-results","version":"1.0.0","type":"module","scripts":{"seed":"node scripts/seed.mjs","start":"node src/server.mjs","test":"node scripts/test.mjs","measure":"node scripts/measure.mjs"},"engines":{"node":">=22.13"}}
+{
+  "name": "exam-results",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "seed": "node scripts/seed.mjs",
+    "start": "node src/server.mjs",
+    "test": "node scripts/test.mjs",
+    "measure": "node scripts/measure.mjs",
+    "test:reliability": "node scripts/test-reliability.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

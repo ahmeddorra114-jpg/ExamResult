@@ -1,14 +1,12 @@
-# Submission checklist
-- [x] Client and group members documented
-- [ ] Actual TA interview and confirmation
-- [x] Five proposed measurable scenarios and utility tree
-- [x] Two ADD rounds and decisions
-- [x] Original application and supplied benchmark logs retained
-- [ ] Same-laptop before/after screenshots and repeat tests
-- [ ] Security baseline comparison if required by TA
-- [ ] GitHub repository and genuine individual commits
-- [ ] Official TA change implemented and changed files listed
-- [ ] Actual peer review (3 risks, 2 trade-offs)
-- [x] Four original architecture diagrams
-- [x] Technical debt candidate and refactoring proposal in Architecture.md
-- [ ] Git history command output and verified debt finding
+# Submission checklist — final revision
+- [x] Client selection and reason
+- [x] Quality attributes, priorities and corrected utility tree
+- [x] Performance and Reliability before/after code and Windows screenshots
+- [x] Supporting GUI and security tests
+- [x] Task 5 baseline-to-tactic changes (recording interpretation)
+- [x] Trade-offs, limitations and final Word report
+- [ ] Commit and push final revision; confirm on GitHub
+- [ ] Genuine individual contributions and collaborator access, if required
+- [ ] Confirm separate official TA change, actual interview and peer review if written requirements apply
+
+No production availability, full peak load or hosting-cost tests are claimed.

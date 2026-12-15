@@ -1,8 +1,9 @@
 # Defense checklist
-1. Open portal; show a valid result and a wrong ID denial.
-2. Show database count and explain synthetic data.
-3. Run 200-request benchmark in both modes on same Windows laptop; show screenshots.
-4. Run security test; explain parameter binding and matching two fields.
-5. Show four diagrams, ADD choices and utility tree.
-6. Explain the limitations: one process, no production authentication, no full peak simulation.
-7. Complete official TA change, actual peer review and genuine Git history before submission.
+1. Explain client selection and the Performance and Reliability priorities.
+2. Show 600,000 synthetic rows and the 200-request performance benchmark before/after.
+3. Explain the unique SQLite index and its storage/write cost.
+4. Run `npm.cmd run test:reliability`; explain autocommit, transaction, simulated write failure and rollback.
+5. Show valid/invalid lookup and the supporting security regression.
+6. Show the corrected utility tree and architecture views; explain trade-offs and limits.
+7. Describe baseline-to-tactic changes as Task 5 under the recorded explanation. No separate official feature change or peer review is claimed.
+8. Verify actual GitHub upload and individual contributions, if required.
